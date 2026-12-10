@@ -1,0 +1,290 @@
+
+> visa-gateway-mcp@0.1.0 demo
+> node src/cli.js demo
+
+{
+  "step": "Missing accommodation",
+  "state": "blocked",
+  "unresolved": [
+    {
+      "question_id": "accommodation",
+      "reason": "missing",
+      "prompt": "What are your intended accommodation arrangements?"
+    }
+  ]
+}
+{
+  "step": "Fictional answer supplied; confirmation still required",
+  "state": "blocked"
+}
+{
+  "step": "Ready for human review",
+  "packet": {
+    "label": "FICTIONAL MOCK ONLY — proposed questions, not official completeness or eligibility",
+    "mapping_id": "uk.standard_visitor.mock",
+    "mapping_version": "0.1.0",
+    "mapping_digest": "564acbfc9adee934f8d43ae748aed20590c3cabe8805d9deb60385bd3a9c5c2c",
+    "revision": 3,
+    "route": {
+      "id": "uk.standard_visitor",
+      "label": "UK Standard Visitor (proposed mock)",
+      "destination": "GB",
+      "activities": [
+        "tourism"
+      ]
+    },
+    "route_status": "supported_mock",
+    "sources": [
+      {
+        "id": "draft",
+        "status": "proposed",
+        "url": "https://www.gov.uk/standard-visitor",
+        "locator": "Research lead only; no official field or evidence requirement verified."
+      }
+    ],
+    "questions": [
+      {
+        "id": "name",
+        "prompt": "What is your full name as shown on your passport?",
+        "type": "string",
+        "sensitivity": "personal",
+        "required": true,
+        "evidence_types": [
+          "passport_fixture"
+        ],
+        "missing_prompt": "What is your full name as shown on your passport?",
+        "source_id": "draft"
+      },
+      {
+        "id": "nationality",
+        "prompt": "What is your nationality?",
+        "type": "country",
+        "sensitivity": "personal",
+        "required": true,
+        "evidence_types": [
+          "passport_fixture",
+          "statement"
+        ],
+        "missing_prompt": "What is your nationality?",
+        "source_id": "draft"
+      },
+      {
+        "id": "application_location",
+        "prompt": "Where are you applying from?",
+        "type": "country",
+        "sensitivity": "personal",
+        "required": true,
+        "evidence_types": [
+          "statement"
+        ],
+        "missing_prompt": "Where are you applying from?",
+        "source_id": "draft"
+      },
+      {
+        "id": "purpose",
+        "prompt": "What is the purpose of your visit?",
+        "type": "string",
+        "sensitivity": "personal",
+        "required": true,
+        "evidence_types": [
+          "statement"
+        ],
+        "missing_prompt": "What is the purpose of your visit?",
+        "source_id": "draft"
+      },
+      {
+        "id": "arrival",
+        "prompt": "What is your intended arrival date?",
+        "type": "date",
+        "sensitivity": "personal",
+        "required": true,
+        "evidence_types": [
+          "statement"
+        ],
+        "missing_prompt": "What is your intended arrival date?",
+        "source_id": "draft"
+      },
+      {
+        "id": "departure",
+        "prompt": "What is your intended departure date?",
+        "type": "date",
+        "sensitivity": "personal",
+        "required": true,
+        "evidence_types": [
+          "statement"
+        ],
+        "missing_prompt": "What is your intended departure date?",
+        "source_id": "draft"
+      },
+      {
+        "id": "accommodation",
+        "prompt": "What are your intended accommodation arrangements?",
+        "type": "string",
+        "sensitivity": "personal",
+        "required": true,
+        "evidence_types": [
+          "statement"
+        ],
+        "missing_prompt": "What are your intended accommodation arrangements?",
+        "source_id": "draft"
+      }
+    ],
+    "checks": [
+      {
+        "id": "travel_date_order",
+        "operator": "date_order",
+        "question_ids": [
+          "arrival",
+          "departure"
+        ],
+        "severity": "blocking",
+        "message": "Departure must not precede arrival.",
+        "source_id": "draft"
+      }
+    ],
+    "session": {
+      "schema_version": "0.1.0",
+      "mapping_id": "uk.standard_visitor.mock",
+      "mapping_version": "0.1.0",
+      "kind": "session",
+      "fictional": true,
+      "revision": 3,
+      "route_status": "supported_mock",
+      "state": "ready_for_review",
+      "evidence": [
+        {
+          "id": "passport",
+          "type_id": "passport_fixture",
+          "local_ref": "local:synthetic_passport"
+        },
+        {
+          "id": "statement",
+          "type_id": "statement",
+          "local_ref": "local:synthetic_statement"
+        }
+      ],
+      "answers": [
+        {
+          "question_id": "name",
+          "status": "confirmed",
+          "value": "Example Traveller",
+          "provenance": [
+            {
+              "evidence_id": "passport",
+              "method": "document_extraction",
+              "locator": "name"
+            }
+          ]
+        },
+        {
+          "question_id": "nationality",
+          "status": "confirmed",
+          "value": "ZA",
+          "provenance": [
+            {
+              "evidence_id": "passport",
+              "method": "document_extraction",
+              "locator": "nationality"
+            }
+          ]
+        },
+        {
+          "question_id": "application_location",
+          "status": "confirmed",
+          "value": "ZA",
+          "provenance": [
+            {
+              "evidence_id": "statement",
+              "method": "user_statement",
+              "locator": "application_location"
+            }
+          ]
+        },
+        {
+          "question_id": "purpose",
+          "status": "confirmed",
+          "value": "tourism",
+          "provenance": [
+            {
+              "evidence_id": "statement",
+              "method": "user_statement",
+              "locator": "purpose"
+            }
+          ]
+        },
+        {
+          "question_id": "arrival",
+          "status": "confirmed",
+          "value": "2027-03-01",
+          "provenance": [
+            {
+              "evidence_id": "statement",
+              "method": "user_statement",
+              "locator": "arrival"
+            }
+          ]
+        },
+        {
+          "question_id": "departure",
+          "status": "confirmed",
+          "value": "2027-03-10",
+          "provenance": [
+            {
+              "evidence_id": "statement",
+              "method": "user_statement",
+              "locator": "departure"
+            }
+          ]
+        },
+        {
+          "question_id": "accommodation",
+          "status": "confirmed",
+          "value": "Fictional Example Hotel, Mock Town",
+          "provenance": [
+            {
+              "evidence_id": "statement",
+              "method": "user_statement",
+              "locator": "fictional_accommodation"
+            }
+          ]
+        }
+      ],
+      "unresolved": [],
+      "findings": [
+        {
+          "check_id": "travel_date_order",
+          "result": "pass"
+        }
+      ],
+      "review": {
+        "status": "pending",
+        "approved_revision": null
+      }
+    },
+    "can_review": true
+  }
+}
+{
+  "step": "Feedback disabled by default; explicit synthetic preview only",
+  "preview": {
+    "payload": {
+      "schema_version": "0.1.0",
+      "mapping_id": "uk.standard_visitor.mock",
+      "mapping_version": "0.1.0",
+      "kind": "feedback",
+      "groups": [
+        {
+          "category": "unclear_question",
+          "target_id": "accommodation",
+          "stage": "collection",
+          "count": 5
+        }
+      ]
+    },
+    "transported": false,
+    "notice": "Synthetic aggregate preview only. No transport or collection endpoint exists."
+  }
+}
+{
+  "stop": "No human approval simulated. No declaration, submission, payment or network operation."
+}

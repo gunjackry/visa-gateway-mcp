@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.1.0", "mapping_id": "library.membership.mock", "mapping_version": "0.1.0", "kind": "session", "fictional": true,
+  "revision": 1, "route_status": "supported_mock", "state": "collecting",
+  "evidence": [{ "id": "statement", "type_id": "statement", "local_ref": "local:fictional_reader" }],
+  "answers": [
+    { "question_id": "reader", "status": "confirmed", "value": "Example Reader", "provenance": [{ "evidence_id": "statement", "method": "user_statement", "locator": "reader" }] },
+    { "question_id": "books_requested", "status": "confirmed", "value": 2, "provenance": [{ "evidence_id": "statement", "method": "user_statement", "locator": "quantity" }] },
+    { "question_id": "terms_read", "status": "confirmed", "value": true, "provenance": [{ "evidence_id": "statement", "method": "user_statement", "locator": "confirmation" }] },
+    { "question_id": "terms_repeated", "status": "confirmed", "value": true, "provenance": [{ "evidence_id": "statement", "method": "user_statement", "locator": "confirmation_repeated" }] }
+  ],
+  "unresolved": [], "findings": [], "review": { "status": "pending", "approved_revision": null }
+}

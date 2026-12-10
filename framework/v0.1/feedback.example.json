@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "mapping_id": "uk.standard_visitor.mock",
+  "mapping_version": "0.1.0",
+  "kind": "feedback",
+  "groups": [
+    {
+      "category": "unclear_question",
+      "target_id": "accommodation",
+      "stage": "collection",
+      "count": 5
+    }
+  ]
+}

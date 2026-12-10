@@ -1,0 +1,119 @@
+{
+  "schema_version": "0.1.0",
+  "mapping_id": "uk.standard_visitor.mock",
+  "mapping_version": "0.1.0",
+  "kind": "session",
+  "fictional": true,
+  "revision": 1,
+  "route_status": "supported_mock",
+  "state": "blocked",
+  "evidence": [
+    {
+      "id": "passport",
+      "type_id": "passport_fixture",
+      "local_ref": "local:synthetic_passport"
+    },
+    {
+      "id": "statement",
+      "type_id": "statement",
+      "local_ref": "local:synthetic_statement"
+    }
+  ],
+  "answers": [
+    {
+      "question_id": "name",
+      "status": "confirmed",
+      "value": "Example Traveller",
+      "provenance": [
+        {
+          "evidence_id": "passport",
+          "method": "document_extraction",
+          "locator": "name"
+        }
+      ]
+    },
+    {
+      "question_id": "nationality",
+      "status": "confirmed",
+      "value": "ZA",
+      "provenance": [
+        {
+          "evidence_id": "passport",
+          "method": "document_extraction",
+          "locator": "nationality"
+        }
+      ]
+    },
+    {
+      "question_id": "application_location",
+      "status": "confirmed",
+      "value": "ZA",
+      "provenance": [
+        {
+          "evidence_id": "statement",
+          "method": "user_statement",
+          "locator": "application_location"
+        }
+      ]
+    },
+    {
+      "question_id": "purpose",
+      "status": "confirmed",
+      "value": "tourism",
+      "provenance": [
+        {
+          "evidence_id": "statement",
+          "method": "user_statement",
+          "locator": "purpose"
+        }
+      ]
+    },
+    {
+      "question_id": "arrival",
+      "status": "confirmed",
+      "value": "2027-03-01",
+      "provenance": [
+        {
+          "evidence_id": "statement",
+          "method": "user_statement",
+          "locator": "arrival"
+        }
+      ]
+    },
+    {
+      "question_id": "departure",
+      "status": "confirmed",
+      "value": "2027-03-10",
+      "provenance": [
+        {
+          "evidence_id": "statement",
+          "method": "user_statement",
+          "locator": "departure"
+        }
+      ]
+    },
+    {
+      "question_id": "accommodation",
+      "status": "missing",
+      "value": null,
+      "provenance": []
+    }
+  ],
+  "unresolved": [
+    {
+      "question_id": "accommodation",
+      "reason": "missing",
+      "prompt": "What are your intended accommodation arrangements?"
+    }
+  ],
+  "findings": [
+    {
+      "check_id": "travel_date_order",
+      "result": "pass"
+    }
+  ],
+  "review": {
+    "status": "pending",
+    "approved_revision": null
+  }
+}

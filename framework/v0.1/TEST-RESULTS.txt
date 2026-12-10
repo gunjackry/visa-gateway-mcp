@@ -1,0 +1,1 @@
+PASS: schema, 3 fixtures, basic reference integrity, and 3 negative structural tests.

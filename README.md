@@ -4,7 +4,32 @@ Visa Gateway is a proposed free application framework and Model Context Protocol
 
 ## Project status
 
-Concept stage, based on the project brief dated 4 December 2026. This repository is a starting point for public development. No working MCP server, installation package or live applicant service is available here yet.
+R01 local prototype, based on the approved framework specification of 10 December 2026. The development branch contains a reusable mock application engine, fictional examples, automated tests and an interactive terminal review interface. No MCP server or live applicant service is available yet. All visitor questions remain proposed and unverified.
+
+## Run the local prototype
+
+Requires Node.js 22 or newer. From this project folder:
+
+```sh
+npm ci --ignore-scripts
+npm test
+npm run validate
+npm run demo
+npm run review
+```
+
+`demo` shows a fictional visitor with missing accommodation, then a confirmed fictional answer and a review packet. It stops before human approval. `review` opens an interactive terminal walkthrough: enter fictional accommodation, confirm the answer, then explicitly approve the displayed revision or decline. Piped or headless approval is refused. Nothing is saved or sent by the runtime.
+
+The reusable engine is in `src/engine.js`. Read the [API and architecture](docs/ARCHITECTURE.md), [R01 implementation report](docs/R01-IMPLEMENTATION.md), and [original specification](framework/v0.1/SPECIFICATION.md). The original package retains its draft wording; approval for development is recorded in the report. Publication and live-use approval are separate.
+
+## Development contents
+
+- `framework/v0.1/`: seven original baseline files, preserved as downloaded.
+- `mappings/`: visitor mapping and a fictional library mapping for a portability smoke test.
+- `examples/`: fictional sessions only.
+- `src/`: schema validation, deterministic engine, feedback preview and terminal interface.
+- `tests/`: engine behaviour, rejection cases and CLI checks.
+- `docs/`: development provenance, APIs, test evidence and remaining limits.
 
 ## Planned scope
 

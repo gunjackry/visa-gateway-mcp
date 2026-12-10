@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.1.0", "mapping_id": "library.membership.mock", "mapping_version": "0.1.0", "kind": "mapping", "mode": "mock",
+  "route": { "id": "library.membership", "label": "Fictional library membership", "destination": "ZA", "activities": ["reading"] },
+  "sources": [{ "id": "draft", "status": "proposed", "url": "https://example.org/library-mock", "locator": "Entirely fictional portability fixture; no real library requirements." }],
+  "evidence_types": [{ "id": "statement", "description": "Fictional reader statement" }],
+  "questions": [
+    { "id": "reader", "prompt": "Fictional reader name?", "type": "string", "sensitivity": "personal", "required": true, "evidence_types": ["statement"], "missing_prompt": "What is the fictional reader name?", "source_id": "draft" },
+    { "id": "books_requested", "prompt": "How many books?", "type": "integer", "sensitivity": "ordinary", "required": true, "evidence_types": ["statement"], "missing_prompt": "How many books would the fictional reader like?", "source_id": "draft" },
+    { "id": "terms_read", "prompt": "Have you read the fictional library rules?", "type": "boolean", "sensitivity": "ordinary", "required": true, "evidence_types": ["statement"], "missing_prompt": "Have you read the fictional library rules?", "source_id": "draft" },
+    { "id": "terms_repeated", "prompt": "Repeat your fictional reading confirmation", "type": "boolean", "sensitivity": "ordinary", "required": true, "evidence_types": ["statement"], "missing_prompt": "Please repeat the fictional reading confirmation.", "source_id": "draft" }
+  ],
+  "checks": [
+    { "id": "name_present", "operator": "nonempty", "question_ids": ["reader"], "severity": "blocking", "message": "Fictional name must be present.", "source_id": "draft" },
+    { "id": "positive_quantity", "operator": "positive", "question_ids": ["books_requested"], "severity": "blocking", "message": "Request at least one fictional book.", "source_id": "draft" },
+    { "id": "confirmations_match", "operator": "equals", "question_ids": ["terms_read", "terms_repeated"], "severity": "blocking", "message": "Fictional confirmations must match.", "source_id": "draft" }
+  ]
+}
