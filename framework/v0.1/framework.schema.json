@@ -1,0 +1,687 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:visa-gateway:framework:0.1.0",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/mapping"
+    },
+    {
+      "$ref": "#/$defs/session"
+    },
+    {
+      "$ref": "#/$defs/feedback"
+    }
+  ],
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "verified_official",
+            "unsupported"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "reviewer_role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "release_approved": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "url",
+        "locator"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "verified_official"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "verified_on",
+              "reviewer_role",
+              "release_approved"
+            ],
+            "properties": {
+              "url": {
+                "pattern": "^https://"
+              },
+              "release_approved": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "predicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "question_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "equals": {
+          "type": [
+            "string",
+            "integer",
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "question_id",
+        "equals"
+      ]
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "string",
+            "date",
+            "integer",
+            "boolean",
+            "country"
+          ]
+        },
+        "sensitivity": {
+          "enum": [
+            "personal",
+            "sensitive",
+            "ordinary"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "applicable_if": {
+          "$ref": "#/$defs/predicate"
+        },
+        "evidence_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]*$"
+          }
+        },
+        "missing_prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        }
+      },
+      "required": [
+        "id",
+        "prompt",
+        "type",
+        "sensitivity",
+        "required",
+        "evidence_types",
+        "missing_prompt",
+        "source_id"
+      ]
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "operator": {
+          "enum": [
+            "nonempty",
+            "date_order",
+            "positive",
+            "equals"
+          ]
+        },
+        "question_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]*$"
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "severity": {
+          "enum": [
+            "blocking",
+            "warning"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        }
+      },
+      "required": [
+        "id",
+        "operator",
+        "question_ids",
+        "severity",
+        "message",
+        "source_id"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "type_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "local_ref": {
+          "type": "string",
+          "pattern": "^local:[a-z0-9_.-]+$"
+        }
+      },
+      "required": [
+        "id",
+        "type_id",
+        "local_ref"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "method": {
+          "enum": [
+            "user_statement",
+            "document_extraction",
+            "human_correction"
+          ]
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "evidence_id",
+        "method",
+        "locator"
+      ]
+    },
+    "answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "question_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "status": {
+          "enum": [
+            "missing",
+            "candidate",
+            "confirmed",
+            "conflict",
+            "not_applicable"
+          ]
+        },
+        "value": {
+          "type": [
+            "string",
+            "integer",
+            "boolean",
+            "null"
+          ]
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/provenance"
+          }
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "value": {
+                "type": [
+                  "string",
+                  "integer",
+                  "boolean"
+                ]
+              },
+              "provenance": {
+                "$ref": "#/$defs/provenance"
+              }
+            },
+            "required": [
+              "value",
+              "provenance"
+            ]
+          }
+        }
+      },
+      "required": [
+        "question_id",
+        "status",
+        "value",
+        "provenance"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "candidate",
+                  "confirmed"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": [
+                  "string",
+                  "integer",
+                  "boolean"
+                ]
+              },
+              "provenance": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "mapping_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "mapping_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "kind": {
+          "const": "mapping"
+        },
+        "mode": {
+          "const": "mock"
+        },
+        "route": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]*$"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "destination": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            },
+            "activities": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "id",
+            "label",
+            "destination",
+            "activities"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "evidence_types": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_.-]*$"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "description"
+            ]
+          }
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/question"
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/check"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "mapping_id",
+        "mapping_version",
+        "kind",
+        "mode",
+        "route",
+        "sources",
+        "evidence_types",
+        "questions",
+        "checks"
+      ]
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "mapping_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "mapping_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "kind": {
+          "const": "session"
+        },
+        "fictional": {
+          "const": true
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "route_status": {
+          "enum": [
+            "supported_mock",
+            "unsupported",
+            "unknown"
+          ]
+        },
+        "state": {
+          "enum": [
+            "collecting",
+            "blocked",
+            "ready_for_review",
+            "reviewed"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "answers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/answer"
+          }
+        },
+        "unresolved": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "question_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_.-]*$"
+              },
+              "reason": {
+                "enum": [
+                  "missing",
+                  "conflict",
+                  "unconfirmed",
+                  "applicability_unknown",
+                  "invalid"
+                ]
+              },
+              "prompt": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "question_id",
+              "reason",
+              "prompt"
+            ]
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "check_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_.-]*$"
+              },
+              "result": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "not_evaluated"
+                ]
+              }
+            },
+            "required": [
+              "check_id",
+              "result"
+            ]
+          }
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "enum": [
+                "pending",
+                "approved"
+              ]
+            },
+            "approved_revision": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            }
+          },
+          "required": [
+            "status",
+            "approved_revision"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "mapping_id",
+        "mapping_version",
+        "kind",
+        "fictional",
+        "revision",
+        "route_status",
+        "state",
+        "evidence",
+        "answers",
+        "unresolved",
+        "findings",
+        "review"
+      ]
+    },
+    "feedback": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0"
+        },
+        "mapping_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.-]*$"
+        },
+        "mapping_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "kind": {
+          "const": "feedback"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "category": {
+                "enum": [
+                  "unclear_question",
+                  "missing_evidence",
+                  "validation_friction",
+                  "route_unsupported",
+                  "handoff_friction"
+                ]
+              },
+              "target_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_.-]*$"
+              },
+              "stage": {
+                "enum": [
+                  "route",
+                  "collection",
+                  "validation",
+                  "review"
+                ]
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 5
+              }
+            },
+            "required": [
+              "category",
+              "target_id",
+              "stage",
+              "count"
+            ]
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "mapping_id",
+        "mapping_version",
+        "kind",
+        "groups"
+      ]
+    }
+  }
+}

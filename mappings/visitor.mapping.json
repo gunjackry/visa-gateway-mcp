@@ -1,0 +1,133 @@
+{
+  "schema_version": "0.1.0",
+  "mapping_id": "uk.standard_visitor.mock",
+  "mapping_version": "0.1.0",
+  "kind": "mapping",
+  "mode": "mock",
+  "route": {
+    "id": "uk.standard_visitor",
+    "label": "UK Standard Visitor (proposed mock)",
+    "destination": "GB",
+    "activities": [
+      "tourism"
+    ]
+  },
+  "sources": [
+    {
+      "id": "draft",
+      "status": "proposed",
+      "url": "https://www.gov.uk/standard-visitor",
+      "locator": "Research lead only; no official field or evidence requirement verified."
+    }
+  ],
+  "evidence_types": [
+    {
+      "id": "passport_fixture",
+      "description": "Synthetic passport fixture; not a real document."
+    },
+    {
+      "id": "statement",
+      "description": "Fictional applicant statement."
+    }
+  ],
+  "questions": [
+    {
+      "id": "name",
+      "prompt": "What is your full name as shown on your passport?",
+      "type": "string",
+      "sensitivity": "personal",
+      "required": true,
+      "evidence_types": [
+        "passport_fixture"
+      ],
+      "missing_prompt": "What is your full name as shown on your passport?",
+      "source_id": "draft"
+    },
+    {
+      "id": "nationality",
+      "prompt": "What is your nationality?",
+      "type": "country",
+      "sensitivity": "personal",
+      "required": true,
+      "evidence_types": [
+        "passport_fixture",
+        "statement"
+      ],
+      "missing_prompt": "What is your nationality?",
+      "source_id": "draft"
+    },
+    {
+      "id": "application_location",
+      "prompt": "Where are you applying from?",
+      "type": "country",
+      "sensitivity": "personal",
+      "required": true,
+      "evidence_types": [
+        "statement"
+      ],
+      "missing_prompt": "Where are you applying from?",
+      "source_id": "draft"
+    },
+    {
+      "id": "purpose",
+      "prompt": "What is the purpose of your visit?",
+      "type": "string",
+      "sensitivity": "personal",
+      "required": true,
+      "evidence_types": [
+        "statement"
+      ],
+      "missing_prompt": "What is the purpose of your visit?",
+      "source_id": "draft"
+    },
+    {
+      "id": "arrival",
+      "prompt": "What is your intended arrival date?",
+      "type": "date",
+      "sensitivity": "personal",
+      "required": true,
+      "evidence_types": [
+        "statement"
+      ],
+      "missing_prompt": "What is your intended arrival date?",
+      "source_id": "draft"
+    },
+    {
+      "id": "departure",
+      "prompt": "What is your intended departure date?",
+      "type": "date",
+      "sensitivity": "personal",
+      "required": true,
+      "evidence_types": [
+        "statement"
+      ],
+      "missing_prompt": "What is your intended departure date?",
+      "source_id": "draft"
+    },
+    {
+      "id": "accommodation",
+      "prompt": "What are your intended accommodation arrangements?",
+      "type": "string",
+      "sensitivity": "personal",
+      "required": true,
+      "evidence_types": [
+        "statement"
+      ],
+      "missing_prompt": "What are your intended accommodation arrangements?",
+      "source_id": "draft"
+    }
+  ],
+  "checks": [
+    {
+      "id": "travel_date_order",
+      "operator": "date_order",
+      "question_ids": [
+        "arrival",
+        "departure"
+      ],
+      "severity": "blocking",
+      "message": "Departure must not precede arrival.",
+      "source_id": "draft"
+    }
+  ]
+}

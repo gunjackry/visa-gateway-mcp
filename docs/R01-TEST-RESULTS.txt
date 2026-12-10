@@ -1,0 +1,294 @@
+
+> visa-gateway-mcp@0.1.0 test
+> node --test
+
+TAP version 13
+# Subtest: CLI validator checks baseline fixtures successfully
+ok 1 - CLI validator checks baseline fixtures successfully
+  ---
+  duration_ms: 155.2949
+  ...
+# Subtest: CLI demo stops at human review and has no automatic approval
+ok 2 - CLI demo stops at human review and has no automatic approval
+  ---
+  duration_ms: 149.8525
+  ...
+# Subtest: CLI rejects headless review even if approval text is piped
+ok 3 - CLI rejects headless review even if approval text is piped
+  ---
+  duration_ms: 143.4772
+  ...
+# Subtest: CLI errors are stable and do not print raw input or stack traces
+ok 4 - CLI errors are stable and do not print raw input or stack traces
+  ---
+  duration_ms: 146.726
+  ...
+# Subtest: approved baseline fixtures pass schema and semantic checks
+ok 5 - approved baseline fixtures pass schema and semantic checks
+  ---
+  duration_ms: 8.9354
+  ...
+# Subtest: missing accommodation prompts without guessing or changing the fixture
+ok 6 - missing accommodation prompts without guessing or changing the fixture
+  ---
+  duration_ms: 2.2622
+  ...
+# Subtest: candidate requires confirmation; review requires trusted human interface
+ok 7 - candidate requires confirmation; review requires trusted human interface
+  ---
+  duration_ms: 1.8795
+  ...
+# Subtest: human approval binds to exact revision; edits invalidate it
+ok 8 - human approval binds to exact revision; edits invalidate it
+  ---
+  duration_ms: 2.06
+  ...
+# Subtest: decline does not approve; truthy text does not impersonate approval
+ok 9 - decline does not approve; truthy text does not impersonate approval
+  ---
+  duration_ms: 4.5812
+  ...
+# Subtest: edits during an outstanding review fail stale approval
+ok 10 - edits during an outstanding review fail stale approval
+  ---
+  duration_ms: 1.9046
+  ...
+# Subtest: imported reviewed state and fake findings cannot bypass evaluation
+ok 11 - imported reviewed state and fake findings cannot bypass evaluation
+  ---
+  duration_ms: 0.5211
+  ...
+# Subtest: conflicting values are preserved and block; correction is explicit and audited
+ok 12 - conflicting values are preserved and block; correction is explicit and audited
+  ---
+  duration_ms: 2.3815
+  ...
+# Subtest: reversed dates fail; null input is not_evaluated; correction passes
+ok 13 - reversed dates fail; null input is not_evaluated; correction passes
+  ---
+  duration_ms: 1.9948
+  ...
+# Subtest: rejects unknown property
+ok 14 - rejects unknown property
+  ---
+  duration_ms: 0.6199
+  ...
+# Subtest: rejects unknown question
+ok 15 - rejects unknown question
+  ---
+  duration_ms: 0.4231
+  ...
+# Subtest: rejects duplicate answer
+ok 16 - rejects duplicate answer
+  ---
+  duration_ms: 0.3862
+  ...
+# Subtest: rejects duplicate evidence
+ok 17 - rejects duplicate evidence
+  ---
+  duration_ms: 0.355
+  ...
+# Subtest: rejects missing provenance
+ok 18 - rejects missing provenance
+  ---
+  duration_ms: 0.3273
+  ...
+# Subtest: rejects unknown evidence
+ok 19 - rejects unknown evidence
+  ---
+  duration_ms: 0.4123
+  ...
+# Subtest: rejects wrong evidence type
+ok 20 - rejects wrong evidence type
+  ---
+  duration_ms: 0.3485
+  ...
+# Subtest: rejects wrong value type
+ok 21 - rejects wrong value type
+  ---
+  duration_ms: 0.3517
+  ...
+# Subtest: rejects invalid date
+ok 22 - rejects invalid date
+  ---
+  duration_ms: 0.3407
+  ...
+# Subtest: rejects invalid country
+ok 23 - rejects invalid country
+  ---
+  duration_ms: 0.3566
+  ...
+# Subtest: rejects sentinel
+ok 24 - rejects sentinel
+  ---
+  duration_ms: 0.336
+  ...
+# Subtest: rejects stale version
+ok 25 - rejects stale version
+  ---
+  duration_ms: 0.3283
+  ...
+# Subtest: rejects invalid not applicable
+ok 26 - rejects invalid not applicable
+  ---
+  duration_ms: 0.3637
+  ...
+# Subtest: rejects mapping duplicate question
+ok 27 - rejects mapping duplicate question
+  ---
+  duration_ms: 0.2289
+  ...
+# Subtest: rejects mapping duplicate check
+ok 28 - rejects mapping duplicate check
+  ---
+  duration_ms: 0.1949
+  ...
+# Subtest: rejects mapping unknown source
+ok 29 - rejects mapping unknown source
+  ---
+  duration_ms: 0.1928
+  ...
+# Subtest: rejects mapping unknown evidence type
+ok 30 - rejects mapping unknown evidence type
+  ---
+  duration_ms: 0.1967
+  ...
+# Subtest: rejects mapping forward predicate
+ok 31 - rejects mapping forward predicate
+  ---
+  duration_ms: 0.2128
+  ...
+# Subtest: rejects mapping wrong predicate type
+ok 32 - rejects mapping wrong predicate type
+  ---
+  duration_ms: 0.1975
+  ...
+# Subtest: rejects mapping unknown check question
+ok 33 - rejects mapping unknown check question
+  ---
+  duration_ms: 0.1852
+  ...
+# Subtest: rejects mapping operator arity
+ok 34 - rejects mapping operator arity
+  ---
+  duration_ms: 0.2184
+  ...
+# Subtest: rejects mapping operator types
+ok 35 - rejects mapping operator types
+  ---
+  duration_ms: 0.2167
+  ...
+# Subtest: rejects mapping arbitrary operator
+ok 36 - rejects mapping arbitrary operator
+  ---
+  duration_ms: 0.1743
+  ...
+# Subtest: rejects mapping unapproved official source
+ok 37 - rejects mapping unapproved official source
+  ---
+  duration_ms: 0.18
+  ...
+# Subtest: conditional questions: false predicate skips, unknown blocks, true requires value
+ok 38 - conditional questions: false predicate skips, unknown blocks, true requires value
+  ---
+  duration_ms: 1.3982
+  ...
+# Subtest: unsupported source and route fail closed
+ok 39 - unsupported source and route fail closed
+  ---
+  duration_ms: 1.7555
+  ...
+# Subtest: route selection is explicit mock matching, with no inferred eligibility
+ok 40 - route selection is explicit mock matching, with no inferred eligibility
+  ---
+  duration_ms: 1.0544
+  ...
+# Subtest: evidence changes invalidate approval and require answer reconfirmation
+ok 41 - evidence changes invalidate approval and require answer reconfirmation
+  ---
+  duration_ms: 1.6472
+  ...
+# Subtest: mapping edits require explicit migration and reconfirmation, even at same version
+ok 42 - mapping edits require explicit migration and reconfirmation, even at same version
+  ---
+  duration_ms: 1.8101
+  ...
+# Subtest: failed mutations are atomic and returned snapshots do not mutate engine
+ok 43 - failed mutations are atomic and returned snapshots do not mutate engine
+  ---
+  duration_ms: 1.7615
+  ...
+# Subtest: feedback is consent-gated, synthetic and never transported
+ok 44 - feedback is consent-gated, synthetic and never transported
+  ---
+  duration_ms: 0.5361
+  ...
+# Subtest: feedback rejects free text
+ok 45 - feedback rejects free text
+  ---
+  duration_ms: 0.2894
+  ...
+# Subtest: feedback rejects applicant value
+ok 46 - feedback rejects applicant value
+  ---
+  duration_ms: 0.2525
+  ...
+# Subtest: feedback rejects session ID
+ok 47 - feedback rejects session ID
+  ---
+  duration_ms: 0.3137
+  ...
+# Subtest: feedback rejects low count
+ok 48 - feedback rejects low count
+  ---
+  duration_ms: 0.3458
+  ...
+# Subtest: feedback rejects unknown mapping
+ok 49 - feedback rejects unknown mapping
+  ---
+  duration_ms: 0.3556
+  ...
+# Subtest: feedback rejects unknown target
+ok 50 - feedback rejects unknown target
+  ---
+  duration_ms: 0.3451
+  ...
+# Subtest: feedback rejects duplicate group
+ok 51 - feedback rejects duplicate group
+  ---
+  duration_ms: 0.3857
+  ...
+# Subtest: generic operators work in a second non-visa mock mapping
+ok 52 - generic operators work in a second non-visa mock mapping
+  ---
+  duration_ms: 1.4687
+  ...
+# Subtest: canonical mapping digest ignores JSON object key order
+ok 53 - canonical mapping digest ignores JSON object key order
+  ---
+  duration_ms: 0.0715
+  ...
+# Subtest: blank sessions invent no answers, evidence or route support
+ok 54 - blank sessions invent no answers, evidence or route support
+  ---
+  duration_ms: 0.2938
+  ...
+# Subtest: changing a predicate parent clears stale not-applicable state
+ok 55 - changing a predicate parent clears stale not-applicable state
+  ---
+  duration_ms: 1.2234
+  ...
+# Subtest: an explicit false claim of not-applicable is rejected atomically
+ok 56 - an explicit false claim of not-applicable is rejected atomically
+  ---
+  duration_ms: 1.1945
+  ...
+1..56
+# tests 56
+# suites 0
+# pass 56
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 645.7255

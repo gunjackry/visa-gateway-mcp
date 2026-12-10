@@ -1,0 +1,35 @@
+{
+  "original_package": "visa-gateway-v0.1.zip",
+  "files": [
+    {
+      "path": "framework/v0.1/framework.schema.json",
+      "sha256": "64a809117615e7490f51fb577101e615d29aaaba685327f5a2b5f14488f57ec3"
+    },
+    {
+      "path": "framework/v0.1/feedback.example.json",
+      "sha256": "f4ca36d8c21d76a3d2227e3688b4b61b22ac95779228da562e38fc64843acf41"
+    },
+    {
+      "path": "framework/v0.1/SPECIFICATION.md",
+      "sha256": "3c055b990d299ee33bca8f1da695944a651e7bc8243aaa19e060b3fd6679710d"
+    },
+    {
+      "path": "framework/v0.1/validate.py",
+      "sha256": "1bfbbdb493b0e8d89462e2c220c0c9f31aa5627d0363cf5632b644f778043b91"
+    },
+    {
+      "path": "framework/v0.1/visitor.session.json",
+      "sha256": "2f29e22d1d600188150b5a1aa8e36f0176a520181a6b9cad5f456a3668d8eb6c"
+    },
+    {
+      "path": "framework/v0.1/visitor.mapping.json",
+      "sha256": "2c56e5adfe63184204d4edb5d933d1722f554045e8562ae7aa3675e1cea9a701"
+    },
+    {
+      "path": "framework/v0.1/TEST-RESULTS.txt",
+      "sha256": "57d00734b7c90907b7dc66be6dc8af1290177f2517833514b7ee671e0265c7a4"
+    }
+  ],
+  "status": "Development baseline; publication and live use require separate approval",
+  "source": "Approved shared chat development package, retrieved 2026-12-10"
+}
